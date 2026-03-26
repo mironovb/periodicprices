@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Import invoice files into the Strategic Materials Ledger price records.
 
-Reads invoice files (PDF, CSV, XLSX) from an input directory, extracts price
-data fields via structured parsing or regex-based text extraction, normalizes
-them into the canonical price record schema, and appends them to the central
-price_records.json data file.
+Reads invoice files (PDF, CSV, XLSX) from a configurable input directory,
+extracts pricing data, normalizes it to the standard price record schema,
+and appends the results to _data/price_records.json.
 
-Uncertain or partial parses are flagged with lower confidence scores and
-explanatory notes so that nothing is silently invented.
+Uncertain parses are flagged with lower confidence scores and explanatory notes.
+Fields are never silently invented; partial data is stored and flagged for review.
 
 Usage:
     python import_invoices.py
@@ -448,9 +447,18 @@ def process_invoices(input_dir: Path, output_file: Path, dry_run: bool = False) 
             print(f"    {sym}  price={price}  confidence={conf}  notes={rec.get('notes', '')}")
     else:
         existing = load_existing_records(output_file)
-        existing.extend(new_records)
+        existing_ids = {r.get("id") for r in existing}
+        added = 0
+        for rec in new_records:
+            if rec["id"] not in existing_ids:
+                existing.append(rec)
+                existing_ids.add(rec["id"])
+                added += 1
+            else:
+                print(f"  SKIP duplicate: {rec['id']}")
         save_records(existing, output_file)
-        print(f"\nAppended {len(new_records)} record(s) to {output_file}")
+        print(f"\nAppended {added} new record(s) to {output_file}")
+        print(f"Total records now: {len(existing)}")
 
     return new_records
 
