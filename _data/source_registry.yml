@@ -1,0 +1,20 @@
+# Strategic Materials Ledger — Source Registry
+# Curated list of price data sources with trust tier assignments.
+#
+# Schema:
+# - id: unique source identifier
+#   name: display name
+#   type: invoice | distributor | marketplace | benchmark | news
+#   trust_tier: 1-5 (see site_settings.yml)
+#   url: base URL if public
+#   country: ISO 2-letter code
+#   ingestion_method: manual | csv_import | api | scraper_adapter
+#   supported_elements: [list of symbols, or "all"]
+#   last_fetch: YYYY-MM-DD or null
+#   parse_status: active | inactive | error | pending_review
+#   review_status: reviewed | pending | not_applicable
+#   notes: additional context
+#
+# No sources are pre-configured. Add sources as you curate them.
+
+[]

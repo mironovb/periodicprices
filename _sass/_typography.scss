@@ -1,0 +1,72 @@
+body {
+  font-family: $font-sans;
+  font-size: $fs-base;
+  color: $text-primary;
+  background: $bg-primary;
+}
+
+.mono {
+  font-family: $font-mono;
+}
+
+h1 { font-size: $fs-2xl; line-height: $lh-tight; letter-spacing: -0.02em; }
+h2 { font-size: $fs-xl; line-height: $lh-tight; letter-spacing: -0.01em; }
+h3 { font-size: $fs-lg; line-height: $lh-tight; }
+h4 { font-size: $fs-md; line-height: $lh-normal; }
+
+.text-xs    { font-size: $fs-xs; }
+.text-sm    { font-size: $fs-sm; }
+.text-base  { font-size: $fs-base; }
+.text-md    { font-size: $fs-md; }
+.text-lg    { font-size: $fs-lg; }
+
+.text-primary   { color: $text-primary; }
+.text-secondary { color: $text-secondary; }
+.text-muted     { color: $text-muted; }
+.text-dim       { color: $text-dim; }
+
+.text-teal   { color: $accent-teal; }
+.text-amber  { color: $accent-amber; }
+.text-red    { color: $accent-red; }
+.text-blue   { color: $accent-blue; }
+
+.fw-normal   { font-weight: $fw-normal; }
+.fw-medium   { font-weight: $fw-medium; }
+.fw-semibold { font-weight: $fw-semibold; }
+.fw-bold     { font-weight: $fw-bold; }
+
+.uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a:not(.btn) {
+  color: $accent-blue;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: mix($accent-blue, #fff, 70%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-blue;
+    outline-offset: 2px;
+  }
+}
+
+code, .code {
+  font-family: $font-mono;
+  font-size: 0.9em;
+  background: $bg-tertiary;
+  padding: 0.1em 0.35em;
+  border-radius: $radius-sm;
+}
+
+::selection {
+  background: rgba($accent-blue, 0.3);
+  color: $white;
+}

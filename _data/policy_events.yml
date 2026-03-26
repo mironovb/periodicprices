@@ -1,0 +1,34 @@
+# Strategic Materials Ledger — Policy Events
+# Record export controls, tariffs, sanctions, and supply-chain policy shocks.
+# Each event should be timestamped and cite its source.
+#
+# Schema:
+# - id: unique identifier
+#   date: YYYY-MM-DD
+#   title: short descriptive title
+#   description: brief explanation
+#   affected_elements: [list of element symbols]
+#   affected_forms: [optional list of specific forms]
+#   event_type: export_control | tariff | sanction | supply_disruption | regulatory
+#   source_country: ISO 2-letter code
+#   source_url: citation URL (required)
+#   source_name: publication or agency name
+#   last_updated: YYYY-MM-DD
+#   notes: additional context
+#
+# Example (commented out — do not display as current data):
+#
+# - id: example-event-001
+#   date: "2025-01-01"
+#   title: "Example policy event"
+#   description: "This is a placeholder to illustrate the schema."
+#   affected_elements: ["Ga", "Ge"]
+#   affected_forms: ["metal", "compound"]
+#   event_type: export_control
+#   source_country: CN
+#   source_url: "https://example.com"
+#   source_name: "Example Source"
+#   last_updated: "2025-01-01"
+#   notes: "Placeholder only."
+
+[]

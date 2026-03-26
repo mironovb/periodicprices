@@ -1,0 +1,24 @@
+# Strategic Materials Ledger — Alternative Supply Data
+# Per-element notes on sourcing alternatives outside the dominant supply country.
+#
+# Schema:
+# - element: symbol
+#   last_updated: YYYY-MM-DD
+#   alternatives:
+#     - country: ISO 2-letter code
+#       status: established | emerging | exploratory
+#       known_producers: ["Company A", "Company B"]
+#       product_forms: ["oxide", "metal"]
+#       purity_range: "95-99.9%"
+#       scale_notes: "Limited capacity, ~100 t/yr"
+#       lead_time_notes: "6-12 month lead time"
+#       confidence: high | medium | low
+#       caveats: "Any relevant caveats"
+#       source_url: "citation"
+#       source_name: "source name"
+#   substitution_notes: "Notes on substitution possibilities"
+#   uncertainty_notes: "Caveats about data completeness"
+#
+# No alternative supply data is pre-configured. Add entries as they are researched.
+
+[]

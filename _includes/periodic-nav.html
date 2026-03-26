@@ -1,0 +1,55 @@
+<div class="periodic-nav">
+  <div class="panel-header">
+    <h2>Materials Navigator</h2>
+    <span class="panel-count">{{ site.elements | size }} elements</span>
+  </div>
+
+  <div class="periodic-grid">
+    {% for elem in site.elements %}
+      {% assign cat_info = nil %}
+      {% for c in site.data.element_catalog %}
+        {% if c.symbol == elem.symbol %}
+          {% assign cat_info = c %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      {% assign has_data = false %}
+      {% for record in site.data.price_records %}
+        {% if record.element_symbol == elem.symbol and record.verification_status != 'archived' %}
+          {% assign has_data = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      <a href="{{ elem.url | relative_url }}"
+         class="periodic-cell cat-{{ cat_info.category | replace: '_', '-' }} {% if has_data %}has-data{% else %}no-data{% endif %}"
+         title="{{ elem.name }} ({{ elem.symbol }})">
+        <span class="cell-z">{{ cat_info.atomic_number }}</span>
+        <span class="cell-symbol">{{ elem.symbol }}</span>
+        <span class="cell-indicator"></span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="periodic-nav-legend">
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #4a8fc2;"></span> Light REE
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #8e6abf;"></span> Heavy REE
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #d4a017;"></span> Strategic
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #3d9970;"></span> Semiconductor
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #3d9970; border-radius: 50; width: 6px; height: 6px;"></span> Has data
+    </div>
+    <div class="legend-item">
+      <span class="legend-swatch" style="background: #4a4c5a; border-radius: 50; width: 6px; height: 6px;"></span> No data
+    </div>
+  </div>
+</div>

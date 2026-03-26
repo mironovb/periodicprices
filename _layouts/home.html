@@ -1,0 +1,79 @@
+---
+layout: default
+---
+
+<div class="home-hero">
+  <h1 class="hero-title">Strategic Materials Ledger</h1>
+  <p class="hero-subtitle">
+    Price tracking and provenance auditing for rare earth elements and strategic materials.
+    All data requires source provenance. No prices are fabricated.
+  </p>
+</div>
+
+<div class="home-search">
+  {% include search-box.html %}
+</div>
+
+{{ content }}
+
+<div class="dashboard-grid">
+  <div class="dashboard-full-width">
+    {% include stats-panel.html %}
+  </div>
+
+  <div class="dashboard-full-width">
+    {% include stale-warning.html %}
+  </div>
+
+  {% include movers-panel.html %}
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Recently Updated</h2>
+    </div>
+    {% if site.data.price_records.size > 0 %}
+      <div class="feed-list">
+        {% assign sorted_records = site.data.price_records | sort: 'ingestion_timestamp' | reverse %}
+        {% assign shown = 0 %}
+        {% for record in sorted_records %}
+          {% if shown < 8 and record.verification_status != 'archived' %}
+            <div class="feed-item feed-{{ record.source_type }}">
+              <div class="feed-timestamp">{{ record.quote_date }} · {{ record.source_type | replace: '_', ' ' }}</div>
+              <div class="feed-text">
+                <strong>{{ record.element_symbol }}</strong> {{ record.element_name }}
+                — {{ record.form }} {{ record.purity }}
+                — ${{ record.normalized_usd_per_kg | round: 2 }}/kg ({{ record.market_tier }})
+              </div>
+            </div>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="panel-empty">No price records ingested yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel restricted-panel">
+    <div class="panel-header">
+      <h2>Export-Controlled Materials</h2>
+    </div>
+    {% for cat in site.data.element_catalog %}
+      {% if cat.export_control_status == 'restricted' %}
+        <div class="restricted-item">
+          <span>
+            <span class="mono fw-bold">{{ cat.symbol }}</span>
+            <span class="text-sm text-secondary">{{ cat.name }}</span>
+          </span>
+          <span class="badge-ctrl badge-restricted">Restricted</span>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="dashboard-full-width">
+    {% include periodic-nav.html %}
+  </div>
+</div>
+
+{% include disclaimer.html %}

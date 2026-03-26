@@ -1,0 +1,40 @@
+{% assign total_records = site.data.price_records | size %}
+{% assign invoice_records = 0 %}
+{% assign offer_records = 0 %}
+{% assign verified_records = 0 %}
+
+{% for record in site.data.price_records %}
+  {% if record.source_type == 'invoice' %}
+    {% assign invoice_records = invoice_records | plus: 1 %}
+  {% endif %}
+  {% if record.source_type == 'distributor_offer' or record.source_type == 'marketplace_offer' %}
+    {% assign offer_records = offer_records | plus: 1 %}
+  {% endif %}
+  {% if record.verification_status == 'verified_invoice' or record.verification_status == 'corroborated' %}
+    {% assign verified_records = verified_records | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Quick Stats</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-value">{{ total_records }}</div>
+      <div class="stat-label">Total Records</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">{{ verified_records }}</div>
+      <div class="stat-label">Verified</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">{{ invoice_records }}</div>
+      <div class="stat-label">Invoice-Backed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">{{ offer_records }}</div>
+      <div class="stat-label">Public Offers</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+
+<article>
+  {% if page.title %}
+    <h1 class="mb-4">{{ page.title }}</h1>
+  {% endif %}
+  {% if page.description %}
+    <p class="text-secondary mb-6">{{ page.description }}</p>
+  {% endif %}
+  {{ content }}
+</article>

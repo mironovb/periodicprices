@@ -1,0 +1,91 @@
+.site-header {
+  height: $header-height;
+  background: $bg-secondary;
+  border-bottom: $border-thin;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .header-inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+
+  .brand-symbol {
+    font-family: $font-mono;
+    font-size: $fs-sm;
+    font-weight: $fw-bold;
+    color: $accent-teal;
+    background: rgba($accent-teal, 0.1);
+    border: 1px solid rgba($accent-teal, 0.2);
+    padding: $sp-1 $sp-2;
+    border-radius: $radius-sm;
+    letter-spacing: 0.05em;
+  }
+
+  .brand-name {
+    font-size: $fs-md;
+    font-weight: $fw-semibold;
+    color: $text-primary;
+    letter-spacing: -0.01em;
+
+    @include bp-max-sm {
+      display: none;
+    }
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: $sp-1;
+
+  a {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-secondary;
+    padding: $sp-1 $sp-3;
+    border-radius: $radius-sm;
+    transition: color $transition-fast, background $transition-fast;
+    @include focus-ring;
+
+    &:hover {
+      color: $text-primary;
+      background: $bg-tertiary;
+    }
+
+    &.active {
+      color: $accent-teal;
+      background: rgba($accent-teal, 0.08);
+    }
+  }
+
+  @include bp-max-md {
+    .nav-label { display: none; }
+  }
+}
+
+.nav-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: $text-secondary;
+  cursor: pointer;
+  padding: $sp-2;
+
+  @include bp-max-md {
+    display: block;
+  }
+}

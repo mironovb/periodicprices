@@ -1,0 +1,116 @@
+---
+layout: default
+---
+
+{% assign cat_info = nil %}
+{% for c in site.data.element_catalog %}
+  {% if c.symbol == page.symbol %}
+    {% assign cat_info = c %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% comment %} Compute record stats {% endcomment %}
+{% assign record_count = 0 %}
+{% assign latest_date = nil %}
+{% for record in site.data.price_records %}
+  {% if record.element_symbol == page.symbol and record.verification_status != 'archived' %}
+    {% assign record_count = record_count | plus: 1 %}
+    {% if record.quote_date > latest_date or latest_date == nil %}
+      {% assign latest_date = record.quote_date %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<div class="element-header">
+  <div>
+    <div class="element-identity">
+      <span class="element-symbol-large">{{ page.symbol }}</span>
+      <span class="element-name-large">{{ page.name }}</span>
+      <span class="element-z">#{{ cat_info.atomic_number }}</span>
+    </div>
+    <div class="element-badges">
+      {% case cat_info.category %}
+        {% when 'rare_earth_light' %}
+          <span class="badge-cat badge-ree-light">Light Rare Earth</span>
+        {% when 'rare_earth_heavy' %}
+          <span class="badge-cat badge-ree-heavy">Heavy Rare Earth</span>
+        {% when 'strategic_metal' %}
+          <span class="badge-cat badge-strategic">Strategic Metal</span>
+        {% when 'semiconductor_metal' %}
+          <span class="badge-cat badge-semiconductor">Semiconductor Metal</span>
+      {% endcase %}
+
+      {% case cat_info.export_control_status %}
+        {% when 'restricted' %}
+          <span class="badge-ctrl badge-restricted">Restricted</span>
+        {% when 'monitored' %}
+          <span class="badge-ctrl badge-monitored">Monitored</span>
+        {% when 'normal' %}
+          <span class="badge-ctrl badge-normal">Normal</span>
+      {% endcase %}
+
+      {% if record_count == 0 %}
+        <span class="badge badge-stale">No Data</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="element-updated">
+    {% if latest_date %}
+      Last price: {{ latest_date }}<br>
+    {% endif %}
+    {{ record_count }} record{% if record_count != 1 %}s{% endif %}<br>
+    Page built: {{ site.time | date: "%Y-%m-%d" }}
+  </div>
+</div>
+
+{% if record_count == 0 %}
+<div class="sparse-data-warning mb-6">
+  <span class="warning-icon">&#x26A0;</span>
+  <div>
+    <strong>No price data available for {{ page.name }}.</strong>
+    This element is tracked but no price records have been ingested yet.
+    Add data via invoice upload or curated offer ingestion.
+    See <a href="{{ '/methodology/' | relative_url }}">Methodology</a> for how data is collected and verified.
+  </div>
+</div>
+{% endif %}
+
+<div class="layout-with-sidebar">
+  <div>
+    <div class="element-prices-row">
+      {% include price-card.html tier="retail" symbol=page.symbol %}
+      {% include price-card.html tier="bulk" symbol=page.symbol %}
+    </div>
+
+    <div class="element-section">
+      <h2 class="section-title">Price Trend</h2>
+      {% include sparkline.html symbol=page.symbol %}
+    </div>
+
+    <div class="element-section">
+      <h2 class="section-title">Price History &amp; Provenance</h2>
+      {% include provenance-table.html symbol=page.symbol %}
+    </div>
+
+    {{ content }}
+  </div>
+
+  <aside class="sidebar-sticky">
+    {% include policy-notes.html symbol=page.symbol %}
+
+    <div class="mt-4">
+      {% include alternative-supply.html symbol=page.symbol %}
+    </div>
+
+    <div class="methodology-note mt-4">
+      <strong>Data Note:</strong> Prices are normalized to USD/kg.
+      Retail and bulk tiers are tracked separately.
+      Different material forms (oxide, metal, powder, etc.) and purities
+      are not averaged together.
+      <a href="{{ '/methodology/' | relative_url }}">Full methodology →</a>
+    </div>
+  </aside>
+</div>
+
+{% include disclaimer.html %}

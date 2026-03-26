@@ -1,0 +1,24 @@
+{% comment %}
+  Top movers panel — shows elements with largest recent price changes.
+  Requires at least 2 price records per element to compute change.
+{% endcomment %}
+
+{% assign has_movers = false %}
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Top Movers</h2>
+  </div>
+
+  {% if site.data.price_records.size == 0 %}
+    <div class="panel-empty">
+      No price data available. Ingest price records to see top movers.
+    </div>
+  {% else %}
+    <div class="movers-list" id="movers-list">
+      <div class="panel-empty">
+        Insufficient data to compute price movements. At least two dated records per element are needed.
+      </div>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,180 @@
+.panel {
+  @include panel;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $sp-3;
+  padding-bottom: $sp-2;
+  border-bottom: $border-thin;
+
+  h2, h3 {
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-muted;
+  }
+
+  .panel-count {
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $text-dim;
+  }
+}
+
+// Stats panel
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $sp-3;
+
+  @include bp-md {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-item {
+  .stat-value {
+    font-family: $font-mono;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: $text-primary;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: $fs-xs;
+    color: $text-muted;
+    margin-top: $sp-1;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+// Movers panel
+.movers-list {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+}
+
+.mover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sp-2;
+  background: $bg-tertiary;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+
+  .mover-symbol {
+    font-family: $font-mono;
+    font-weight: $fw-bold;
+    color: $text-primary;
+  }
+
+  .mover-name {
+    color: $text-secondary;
+    margin-left: $sp-2;
+  }
+
+  .mover-change {
+    font-family: $font-mono;
+    font-weight: $fw-semibold;
+
+    &.up { color: $accent-red; }
+    &.down { color: $accent-teal; }
+    &.flat { color: $text-dim; }
+  }
+}
+
+// Stale warning panel
+.stale-warning-panel {
+  @include panel;
+  border-color: rgba($accent-amber, 0.3);
+  background: rgba($accent-amber, 0.03);
+
+  .stale-warning-header {
+    color: $accent-amber;
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    margin-bottom: $sp-2;
+  }
+
+  .stale-item {
+    font-size: $fs-sm;
+    color: $text-secondary;
+    padding: $sp-1 0;
+
+    .stale-symbol {
+      font-family: $font-mono;
+      font-weight: $fw-bold;
+    }
+
+    .stale-age {
+      color: $accent-amber;
+      font-family: $font-mono;
+    }
+  }
+}
+
+// Restricted materials panel
+.restricted-panel {
+  @include panel;
+  border-color: rgba($accent-red, 0.2);
+
+  .restricted-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $sp-1 0;
+    font-size: $fs-sm;
+    border-bottom: 1px solid rgba($border-primary, 0.5);
+
+    &:last-child { border-bottom: none; }
+  }
+}
+
+// Feed panel
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+}
+
+.feed-item {
+  padding: $sp-2;
+  border-left: 2px solid $border-primary;
+  padding-left: $sp-3;
+  font-size: $fs-sm;
+
+  .feed-timestamp {
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $text-dim;
+  }
+
+  .feed-text {
+    color: $text-secondary;
+    margin-top: $sp-1;
+  }
+
+  &.feed-invoice { border-left-color: $badge-verified; }
+  &.feed-offer { border-left-color: $badge-single; }
+  &.feed-policy { border-left-color: $accent-red; }
+}
+
+// Empty panel state
+.panel-empty {
+  padding: $sp-6 $sp-4;
+  text-align: center;
+  color: $text-dim;
+  font-size: $fs-sm;
+  font-style: italic;
+}

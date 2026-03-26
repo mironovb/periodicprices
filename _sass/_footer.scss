@@ -1,0 +1,52 @@
+.site-footer {
+  background: $bg-secondary;
+  border-top: $border-thin;
+  padding: $sp-6 0;
+
+  .footer-inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-4;
+
+    @include bp-md {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  .footer-section {
+    h4 {
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $text-muted;
+      margin-bottom: $sp-2;
+    }
+
+    p, a {
+      font-size: $fs-sm;
+      color: $text-secondary;
+    }
+
+    a:hover {
+      color: $text-primary;
+    }
+  }
+
+  .footer-disclaimer {
+    font-size: $fs-xs;
+    color: $text-dim;
+    max-width: 60ch;
+    line-height: $lh-relaxed;
+  }
+
+  .footer-meta {
+    font-size: $fs-xs;
+    color: $text-dim;
+    font-family: $font-mono;
+    text-align: right;
+  }
+}

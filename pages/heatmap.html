@@ -1,0 +1,32 @@
+---
+layout: data-page
+title: "Price Dislocation Heatmap"
+description: "Analytical proxy for price inflation and supply dislocation across tracked elements."
+permalink: /heatmap/
+---
+
+<div class="heatmap-controls">
+  <button class="heatmap-baseline-btn active" data-baseline="all">All Data Median</button>
+  <button class="heatmap-baseline-btn" data-baseline="recent">Recent (30-day)</button>
+  <button class="heatmap-baseline-btn" data-baseline="6month">6-Month Median</button>
+</div>
+
+{% if site.data.price_records.size > 0 %}
+  {% include heatmap-grid.html %}
+{% else %}
+  <div class="panel">
+    <div class="panel-empty">
+      <p>No price data available for heatmap analysis.</p>
+      <p class="text-xs text-dim mt-2">
+        The heatmap requires at least one price record per element to compute dislocation scores.
+        Ingest price data via invoice upload or curated offer sources to populate this view.
+      </p>
+    </div>
+  </div>
+
+  <div class="heatmap-disclaimer mt-4">
+    <strong>Interpretation note:</strong> This heatmap will show a price dislocation proxy — the ratio of the
+    most recent observed price to the selected baseline median. It is an analytical indicator,
+    not proof of sole causation by any single factor. See <a href="{{ '/methodology/' | relative_url }}">Methodology</a> for details.
+  </div>
+{% endif %}

@@ -1,0 +1,22 @@
+---
+layout: data-page
+title: "Element Index"
+description: "Browse all tracked elements. Filter by category, export controls, and data availability."
+permalink: /elements/
+---
+
+{% include search-box.html %}
+{% include filter-chips.html %}
+
+<div class="grid-auto" id="element-grid">
+  {% assign sorted_elements = site.elements | sort: 'symbol' %}
+  {% for elem in sorted_elements %}
+    {% include element-card.html element=elem %}
+  {% endfor %}
+</div>
+
+<div class="panel-empty" id="no-results" style="display: none;">
+  No elements match the current filters.
+</div>
+
+{% include disclaimer.html %}

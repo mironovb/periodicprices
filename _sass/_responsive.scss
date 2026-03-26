@@ -1,0 +1,75 @@
+// Mobile-first responsive overrides
+
+@include bp-max-md {
+  .site-main {
+    padding-top: $sp-4;
+    padding-bottom: $sp-6;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .element-prices-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heatmap-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .layout-with-sidebar {
+    display: block;
+
+    .sidebar-sticky {
+      position: static;
+      margin-top: $sp-4;
+    }
+  }
+
+  .data-table {
+    font-size: $fs-xs;
+
+    th, td {
+      padding: $sp-1 $sp-2;
+    }
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .sort-controls {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+
+  .home-hero {
+    .hero-title {
+      font-size: $fs-xl;
+    }
+  }
+}
+
+@include bp-max-sm {
+  .periodic-grid {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  }
+
+  .periodic-cell {
+    min-height: 44px;
+    padding: $sp-1;
+
+    .cell-z { display: none; }
+    .cell-symbol { font-size: $fs-sm; }
+  }
+
+  .element-card-prices {
+    grid-template-columns: 1fr;
+  }
+}
